@@ -3,120 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crossword Puzzle Game</title>
+    <title>Crossword Home</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Bungee&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Chewy&display=swap" rel="stylesheet">
     <style>
-                /* How to Play Popup Styles */
-                .how-to-title-row {
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    gap: 12px;
-                    margin-bottom: 24px;
-                }
-                .how-to-title-box {
-                    border: 2.5px solid #00fff7;
-                    border-radius: 8px;
-                    padding: 4px 16px;
-                    font-family: 'Roboto Mono', monospace;
-                    font-size: 2.2rem;
-                    color: #00fff7;
-                    background: transparent;
-                    text-shadow: 0 0 8px #00fff7, 0 0 2px #00fff7;
-                }
-                .how-to-title-text {
-                    font-family: 'Roboto Mono', monospace;
-                    font-size: 2.2rem;
-                    color: #00fff7;
-                    text-shadow: 0 0 8px #00fff7, 0 0 2px #00fff7;
-                }
-                .how-to-step {
-                    display: flex;
-                    align-items: flex-start;
-                    gap: 18px;
-                    margin-bottom: 32px;
-                    font-size: 1.25rem;
-                }
-                .how-to-step-num {
-                    border: 3px solid #00fff7;
-                    border-radius: 50%;
-                    width: 48px;
-                    height: 48px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    font-family: 'Roboto Mono', monospace;
-                    font-size: 2.1rem;
-                    color: #00fff7;
-                    background: transparent;
-                    text-shadow: 0 0 8px #00fff7, 0 0 2px #00fff7;
-                }
-                .how-to-step-text {
-                    font-family: 'Roboto Mono', monospace;
-                    font-size: 1.25rem;
-                    color: #00fff7;
-                    line-height: 1.7;
-                    text-shadow: 0 0 8px #00fff7, 0 0 2px #00fff7;
-                }
-                .how-to-grid-demo {
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    margin: 18px 0 32px 0;
-                    background: transparent;
-                    border-radius: 0;
-                    padding: 0;
-                }
-                .how-to-grid-row {
-                    display: flex;
-                }
-                .how-to-grid-cell {
-                    width: 44px;
-                    height: 44px;
-                    margin: 2px;
-                    background: transparent;
-                    border: 3px solid #00fff7;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    font-family: 'Roboto Mono', monospace;
-                    font-weight: bold;
-                    color: #00fff7;
-                    font-size: 1.5em;
-                    border-radius: 6px;
-                    box-shadow: 0 0 12px #00fff7, 0 0 2px #00fff7;
-                    transition: background 0.2s;
-                    text-shadow: 0 0 8px #00fff7, 0 0 2px #00fff7;
-                }
-                .how-to-check-btn {
-                    background: transparent;
-                    color: #00fff7;
-                    border: 3px solid #00fff7;
-                    border-radius: 8px;
-                    padding: 14px 48px;
-                    font-family: 'Roboto Mono', monospace;
-                    font-size: 1.3rem;
-                    font-weight: bold;
-                    cursor: pointer;
-                    margin-bottom: 12px;
-                    text-shadow: 0 0 8px #00fff7, 0 0 2px #00fff7;
-                    box-shadow: 0 0 16px #00fff7, 0 0 2px #00fff7;
-                    letter-spacing: 2px;
-                    transition: background 0.2s, color 0.2s;
-                }
-                .how-to-check-btn:hover {
-                    background: #00fff7;
-                    color: #121212;
-                }
         :root {
-            --background-color: #121212;
-            --card-background: #1d1d1d;
-            --text-color: #e0e0e0;
-            --accent-color: #03dac6;
-            --button-hover: #02b8a8;
-            --overlay-bg: rgba(0, 0, 0, 0.85);
+            --bg: #f1f3f6;
+            --ink: #121212;
+            --card: #ffffff;
+            --mint: #4387e8;
+            --mint-deep: #2458b5;
+            --ribbon: #f4ca3b;
+            --frame-radius: 16px;
+            --shadow-soft: 0 10px 24px rgba(0, 0, 0, 0.12);
         }
 
         * {
@@ -125,495 +25,920 @@
             padding: 0;
         }
 
-        body {
-            font-family: 'Roboto Mono', monospace;
-            background-color: var(--background-color);
-            color: var(--text-color);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        /* Background Animation */
-        .bg-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
+        html, body {
             width: 100%;
             height: 100%;
-            z-index: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 20% 14%, rgba(68, 205, 166, 0.16), transparent 35%),
+                radial-gradient(circle at 85% 86%, rgba(255, 92, 161, 0.15), transparent 32%),
+                var(--bg);
+            display: grid;
+            place-items: center;
+            padding: clamp(8px, 2vh, 20px);
+            padding-bottom: max(clamp(8px, 2vh, 20px), env(safe-area-inset-bottom));
+            font-family: 'Baloo 2', cursive;
+            color: var(--ink);
+            overflow: auto;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .shell {
+            width: min(94vw, 520px);
+            max-width: 520px;
+            min-width: 280px;
+            height: min(96dvh, calc(100vw * 1.9), 980px);
+            min-height: 0;
+            background: #f7f8fa;
+            border: 3px solid #262626;
+            border-radius: 14px;
+            padding: clamp(8px, 1.8vh, 14px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .card {
+            border: 2px solid #2f2f2f;
+            border-radius: var(--frame-radius);
+            background: var(--card);
             overflow: hidden;
-            pointer-events: none;
-        }
-
-        .word-container {
-            position: absolute;
-            display: flex;
-            gap: 2px;
-        }
-
-        .word-container.horizontal { flex-direction: row; }
-        .word-container.vertical { flex-direction: column; }
-
-        .letter-box {
-            width: 35px;
-            height: 35px;
-            border: 1px solid rgba(68, 68, 68, 0.3);
-            background-color: rgba(42, 42, 42, 0.225);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: 'Roboto Mono', monospace;
-            font-weight: bold;
-            color: rgba(150, 150, 150, 0.45);
-            font-size: 1.1em;
-            opacity: 0;
-            animation: letterAppear 0.375s ease-in forwards;
-        }
-
-        @keyframes letterAppear {
-            from { opacity: 0; transform: scale(0.5); }
-            to { opacity: 0.75; transform: scale(1); }
-        }
-
-        .word-container.fade-out .letter-box {
-            animation: letterDisappear 0.375s ease-out forwards;
-        }
-
-        @keyframes letterDisappear {
-            from { opacity: 0.75; transform: scale(1); }
-            to { opacity: 0; transform: scale(0.5); }
-        }
-
-        .main-container {
-            width: 100%;
-            max-width: 500px;
-            text-align: center;
-            animation: fadeIn 0.8s ease-in;
             position: relative;
-            z-index: 1;
+            height: 100%;
+            display: grid;
+            grid-template-rows: minmax(0, 1.2fr) auto minmax(0, 1fr) auto;
+            padding: clamp(10px, 2vh, 16px) clamp(10px, 2vh, 16px) clamp(10px, 2vh, 14px);
+            gap: clamp(8px, 1.6vh, 12px);
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        .image-slot {
+            position: relative;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
         }
 
-        .title-container {
-            margin-bottom: 50px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 5px; /* Space between title and subtitle */
+        .title-slot {
+            min-height: 0;
+            padding: 8px;
         }
 
-        /* --- STYLED TEXT TITLE --- */
-        .game-title-text {
-            font-family: 'Bungee', cursive;
-            font-size: 6rem;
-            font-weight: normal;
-            line-height: 1;
+        .graphics-slot {
+            min-height: 0;
+            padding: clamp(8px, 1.6vh, 14px);
+        }
+
+        .slot-image {
+            display: none;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .slot-image.loaded {
+            display: block;
+        }
+
+        .slot-placeholder {
+            text-align: center;
+            color: #58667a;
+            line-height: 1.25;
+            padding: 10px;
+        }
+
+        .slot-placeholder strong {
+            display: block;
+            font-size: clamp(0.9rem, 2.2vh, 1.1rem);
+            letter-spacing: 0.4px;
+            color: #2d3b4f;
+            margin-bottom: 5px;
+        }
+
+        .slot-placeholder span {
+            display: block;
+            font-size: clamp(0.72rem, 1.8vh, 0.84rem);
+        }
+
+        .slot-placeholder.hidden {
+            display: none;
+        }
+        .ribbon {
+            width: fit-content;
+            min-width: min(44vw, 176px);
+            max-width: 100%;
+            margin: 0 auto;
+            padding: clamp(6px, 1.1vh, 8px) clamp(10px, 2.2vw, 16px);
+            background: var(--ribbon);
+            color: #121212;
             text-transform: uppercase;
-            text-shadow:
-                0 0 5px rgba(3, 218, 198, 0.6),
-                0 0 10px rgba(3, 218, 198, 0.4),
-                0 0 20px rgba(3, 218, 198, 0.2);
+            letter-spacing: 1.05px;
+            font-weight: 800;
+            text-shadow: 0.35px 0.35px 0 #181818;
+            font-size: clamp(0.96rem, 2.55vh, 1.2rem);
+            text-align: center;
+            line-height: 1.1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 0 0 auto;
+            position: relative;
+            transform: rotate(-1.2deg);
+            box-shadow: 0 2px 0 var(--mint-deep);
+            border-radius: 1px;
+            clip-path: polygon(
+                3% 18%, 8% 10%, 18% 12%, 30% 9%, 44% 11%, 58% 10%, 72% 11%, 84% 9%, 93% 11%, 97% 17%,
+                98% 30%, 97% 50%, 98% 71%, 96% 84%,
+                91% 89%, 81% 87%, 68% 90%, 54% 88%, 40% 90%, 27% 88%, 15% 90%, 7% 86%,
+                3% 76%, 4% 62%, 2.5% 49%, 4% 35%, 2.5% 24%
+            );
         }
 
-        .title-part-1 { color: var(--text-color); }
-        .title-part-2 { color: var(--accent-color); }
-
-        /* --- NEW SUBTITLE STYLE --- */
-        .puzzle-subtitle {
-            font-family: 'Roboto Mono', monospace;
-            font-size: 1.1rem;
-            color: rgba(224, 224, 224, 0.8);
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            animation: fadeIn 1.2s ease-in; /* Delayed fade-in */
+        .ribbon::before,
+        .ribbon::after {
+            display: none;
         }
 
-        .buttons-container {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            padding: 0 20px;
+        .actions {
+            display: grid;
+            gap: clamp(8px, 1.4vh, 11px);
+            padding: 0 6px;
+            min-height: 0;
         }
 
         .btn {
-            padding: 18px 40px;
-            font-size: 1.2em;
-            font-family: 'Roboto Mono', monospace;
-            font-weight: bold;
-            text-transform: uppercase;
-            border: none;
-            border-radius: 8px;
+            height: clamp(48px, 6.5vh, 64px);
+            border-radius: 12px;
+            border: 2px solid #232323;
+            font-family: 'Baloo 2', cursive;
+            font-size: clamp(1.2rem, 3.1vh, 1.95rem);
+            letter-spacing: 0.6px;
+            font-weight: 800;
+            text-shadow: 0.4px 0.4px 0 #1a1a1a;
             cursor: pointer;
-            transition: all 0.3s ease;
-            letter-spacing: 2px;
-            position: relative;
+            transition: transform 0.15s ease, filter 0.15s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid var(--mint);
+            outline-offset: 3px;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-play {
+            background: var(--mint);
+            color: #151515;
+            box-shadow: 0 4px 0 var(--mint-deep);
+        }
+
+        .btn-play:hover,
+        .btn-help:hover {
+            filter: brightness(1.03);
+        }
+
+        .play-icon {
+            width: clamp(18px, 2.6vh, 24px);
+            height: clamp(18px, 2.6vh, 24px);
+            border-radius: 50%;
+            background: #f8f8f8;
+            border: 2px solid #222;
+            display: grid;
+            place-items: center;
+            font-size: clamp(9px, 1.25vh, 12px);
+            line-height: 1;
+            padding-left: 2px;
+            font-weight: 800;
+            text-shadow: 0.4px 0.4px 0 #1a1a1a;
+            flex: 0 0 auto;
+        }
+
+        .btn-help {
+            background: #ffffff;
+            color: #1c1c1c;
+            box-shadow: 0 4px 0 #bfc7d1;
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(12, 17, 24, 0.72);
+            backdrop-filter: blur(2px);
+            display: none;
+            place-items: center;
+            padding: 12px;
+            z-index: 20;
+        }
+
+        .modal.active {
+            display: grid;
+        }
+
+        .guide-panel {
+            width: min(92vw, 348px);
+            height: min(94dvh, 716px);
+            background: #ffffff;
+            border: 3px solid #242424;
+            border-radius: 22px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
             overflow: hidden;
         }
 
-        .btn::before {
+        .guide-header {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 13px 7px;
+        }
+
+        .guide-back {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 2px solid #232323;
+            background: #ffffff;
+            color: #161616;
+            font-size: 1.5rem;
+            font-family: 'Baloo 2', cursive;
+            font-weight: 800;
+            cursor: pointer;
+            line-height: 1;
+            display: grid;
+            place-items: center;
+            padding-bottom: 2px;
+        }
+
+        .guide-title-wrap {
+            flex: 1;
+            text-align: center;
+            margin-right: 34px;
+        }
+
+        .guide-title {
+            font-family: 'Chewy', cursive;
+            font-size: clamp(1.8rem, 3.9vh, 2.36rem);
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: #121212;
+            line-height: 1;
+        }
+
+        .guide-underline {
+            width: 126px;
+            height: 8px;
+            margin: 4px auto 0;
+            border-radius: 999px;
+            background: #3fd0df;
+            clip-path: polygon(0 62%, 10% 44%, 21% 65%, 34% 42%, 47% 62%, 61% 44%, 74% 64%, 87% 44%, 100% 60%, 100% 100%, 0 100%);
+            transition: background 0.2s ease;
+        }
+
+        .guide-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: auto;
+            padding: 8px 12px 10px;
+        }
+
+        .guide-screen {
+            display: none;
+        }
+
+        .guide-screen.active {
+            display: block;
+        }
+
+        .settings-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .setting-row {
+            height: 54px;
+            border: 2px solid #252525;
+            border-radius: 13px;
+            background: #ffffff;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: clamp(1.02rem, 2.2vh, 1.12rem);
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            color: #131313;
+        }
+
+        .setting-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .setting-icon {
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        .toggle {
+            width: 50px;
+            height: 27px;
+            border-radius: 999px;
+            border: 2px solid #252525;
+            background: #dce4ea;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .toggle::after {
             content: '';
             position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
+            top: 2px;
+            left: 2px;
+            width: 19px;
+            height: 19px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.2);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
+            background: #ffffff;
+            border: 2px solid #252525;
+            transition: transform 0.2s ease;
         }
 
-        .btn:hover::before { width: 300px; height: 300px; }
-        .btn span { position: relative; z-index: 1; }
-        .play-btn { background-color: var(--accent-color); color: var(--background-color); box-shadow: 0 4px 15px rgba(3, 218, 198, 0.4); }
-        .play-btn:hover { background-color: var(--button-hover); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(3, 218, 198, 0.6); }
-        .play-btn:active { transform: translateY(-1px); }
-        .how-to-btn { background-color: transparent; color: var(--accent-color); border: 2px solid var(--accent-color); }
-        .how-to-btn:hover { background-color: var(--accent-color); color: var(--background-color); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(3, 218, 198, 0.4); }
-
-        /* Popup Overlay */
-        .popup-overlay {
-            position: fixed; top: 0; left: 0;
-            width: 100%; height: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(10px);
-            display: none; justify-content: center; align-items: center;
-            z-index: 1000; padding: 20px;
-            animation: fadeIn 0.3s ease;
-        }
-        .popup-overlay.active { display: flex; }
-        .popup-content {
-            background-color: transparent; border-radius: 12px;
-            padding: 0; max-width: 800px; width: 100%;
-            max-height: 90vh; overflow: hidden; position: relative;
-            animation: slideUp 0.4s ease;
-            display: flex; flex-direction: column; align-items: center;
-        }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
-        .close-btn { display: none; }
-        .how-to-play-img { width: 100%; max-width: 100%; height: auto; display: block; }
-        .back-btn {
-            margin-top: 20px; padding: 15px 50px;
-            font-size: 1.1em; font-family: 'Roboto Mono', monospace; font-weight: bold;
-            text-transform: uppercase; background-color: var(--accent-color);
-            color: var(--background-color); border: none; border-radius: 8px;
-            cursor: pointer; transition: all 0.3s ease; letter-spacing: 2px;
-        }
-        .back-btn:hover { background-color: var(--button-hover); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(3, 218, 198, 0.6); }
-
-        /* Mobile Responsive */
-        @media (max-width: 600px) {
-            .game-title-text { font-size: 4rem; }
-            .puzzle-subtitle { font-size: 0.9rem; letter-spacing: 3px; }
-            .btn { padding: 15px 30px; font-size: 1em; }
-            .popup-content { padding: 0; max-width: 95%; }
-            .back-btn { padding: 12px 40px; font-size: 1em; }
-        }
-        @media (max-width: 400px) {
-            .game-title-text { font-size: 3rem; }
-            .puzzle-subtitle { font-size: 0.8rem; letter-spacing: 2px; }
-            .buttons-container { padding: 0 10px; }
-            .back-btn { padding: 10px 30px; font-size: 0.9em; }
+        .toggle.on {
+            background: #43cfde;
         }
 
-        /* Music Control Button */
-        .music-control {
-            position: fixed; bottom: 20px; right: 20px;
-            width: 50px; height: 50px; background-color: var(--accent-color);
-            border: none; border-radius: 50%; cursor: pointer;
-            display: flex; justify-content: center; align-items: center;
-            font-size: 1.5em; color: var(--background-color);
-            transition: all 0.3s ease; z-index: 100;
-            box-shadow: 0 4px 15px rgba(3, 218, 198, 0.4);
+        .toggle.on::after {
+            transform: translateX(20px);
         }
-        .music-control:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(3, 218, 198, 0.6); }
-        .music-control.muted { background-color: rgba(68, 68, 68, 0.8); }
+
+        .settings-mascot {
+            margin-top: 10px;
+            min-height: 84px;
+            border: 2px dashed #d6deea;
+            border-radius: 16px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+            display: grid;
+            place-items: center;
+            text-align: center;
+            color: #6a7688;
+            font-size: 0.86rem;
+            line-height: 1.2;
+            padding: 8px;
+        }
+
+        .setting-value {
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
+        .tutorial-card {
+            border: 3px solid #43cfde;
+            border-radius: 20px;
+            background: #ffffff;
+            padding: 11px;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+        }
+
+        .tutorial-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid #1d1d1d;
+            border-radius: 999px;
+            padding: 4px 11px 4px 7px;
+            background: #43cfde;
+            font-weight: 800;
+            letter-spacing: 0.35px;
+            color: #121212;
+            text-transform: uppercase;
+        }
+
+        .tutorial-num {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid #1d1d1d;
+            display: grid;
+            place-items: center;
+            font-size: 1.08rem;
+            background: rgba(255, 255, 255, 0.72);
+            font-weight: 800;
+        }
+
+        .tutorial-art {
+            margin: 12px 0 11px;
+            min-height: clamp(198px, 31vh, 232px);
+            border: 2px dashed #bcc8d6;
+            border-radius: 16px;
+            background: #f7fbff;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            font-size: 0.84rem;
+            color: #5f6f83;
+            padding: 12px;
+            overflow: hidden;
+        }
+
+        .tutorial-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: none;
+        }
+
+        .tutorial-art img.loaded {
+            display: block;
+        }
+
+        .tutorial-art-placeholder {
+            padding: 8px;
+        }
+
+        .tutorial-text {
+            text-align: center;
+            font-size: clamp(1.05rem, 2.8vh, 1.34rem);
+            line-height: 1.14;
+            color: #181818;
+            font-weight: 700;
+            padding: 0 8px;
+        }
+
+        .guide-footer {
+            flex: 0 0 auto;
+            padding: 6px 12px 12px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .pager {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            min-height: 14px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid #262626;
+            background: #ffffff;
+        }
+
+        .dot.active {
+            background: #43cfde;
+        }
+
+        .guide-next {
+            height: 56px;
+            border-radius: 13px;
+            border: 2px solid #202020;
+            font-family: 'Baloo 2', cursive;
+            font-size: clamp(2rem, 4.2vh, 2.32rem);
+            line-height: 1;
+            letter-spacing: 0.4px;
+            font-weight: 800;
+            color: #161616;
+            background: #43cfde;
+            box-shadow: 0 4px 0 #2ea8b3;
+            cursor: pointer;
+        }
+
+        .guide-next:active {
+            transform: translateY(1px);
+        }
+
+        .guide-panel.step-2 .guide-underline,
+        .guide-panel.step-2 .dot.active,
+        .guide-panel.step-2 .tutorial-tag,
+        .guide-panel.step-2 .guide-next {
+            background: #ff5c93;
+        }
+
+        .guide-panel.step-2 .tutorial-card {
+            border-color: #ff5c93;
+        }
+
+        .guide-panel.step-2 .guide-next {
+            box-shadow: 0 4px 0 #d84275;
+        }
+
+        .guide-panel.step-3 .guide-underline,
+        .guide-panel.step-3 .dot.active,
+        .guide-panel.step-3 .tutorial-tag,
+        .guide-panel.step-3 .guide-next {
+            background: #ffb02f;
+        }
+
+        .guide-panel.step-3 .tutorial-card {
+            border-color: #ffb02f;
+        }
+
+        .guide-panel.step-3 .guide-next {
+            box-shadow: 0 4px 0 #d48b16;
+        }
+
+        @media (max-height: 700px) {
+            .guide-panel {
+                height: min(95dvh, 660px);
+            }
+
+            .tutorial-art {
+                min-height: clamp(160px, 26vh, 196px);
+            }
+
+            .guide-next {
+                height: 50px;
+                font-size: clamp(1.8rem, 3.6vh, 2.06rem);
+            }
+        }
+
+        @media (orientation: landscape) {
+            .guide-panel {
+                width: min(96vw, 540px);
+                height: min(92dvh, 430px);
+            }
+
+            .guide-body {
+                padding: 6px 10px 8px;
+            }
+
+            .settings-list {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .setting-row {
+                height: 46px;
+                font-size: 0.96rem;
+            }
+
+            .settings-mascot {
+                grid-column: 1 / 3;
+                min-height: 56px;
+                margin-top: 2px;
+            }
+
+            .tutorial-art {
+                min-height: 128px;
+            }
+
+            .tutorial-text {
+                font-size: 1.02rem;
+            }
+
+            .guide-next {
+                height: 46px;
+                font-size: 1.8rem;
+            }
+        }
+
     </style>
 </head>
 <body>
-    <!-- Background Animation -->
-    <div class="bg-animation" id="bgAnimation"></div>
+    <div class="shell">
+        <main class="card" role="main">
+            <section class="image-slot title-slot" id="titleArtPlaceholder">
+                <img id="titleImage" class="slot-image" src="home-title.png" alt="Home title art">
+                <div id="titlePlaceholderText" class="slot-placeholder">
+                    <strong>TITLE IMAGE PLACEHOLDER</strong>
+                    <span>Add home-title.png in this folder</span>
+                </div>
+            </section>
 
-    <div class="main-container">
-        <div class="title-container">
-            <div class="game-title-text">
-                <span class="title-part-1">Cross</span><span class="title-part-2">word</span>
+            <div class="ribbon" id="topicRibbon">TOPIC</div>
+
+            <section class="image-slot graphics-slot" id="graphicsArtPlaceholder">
+                <img id="graphicsImage" class="slot-image" src="home-graphics.png" alt="Home graphics art">
+                <div id="graphicsPlaceholderText" class="slot-placeholder">
+                    <strong>GRAPHICS IMAGE PLACEHOLDER</strong>
+                    <span>Add home-graphics.png in this folder</span>
+                </div>
+            </section>
+
+            <div class="actions">
+                <button class="btn btn-play" id="playBtn" type="button">
+                    <span class="play-icon">?</span>
+                    <span>PLAY NOW</span>
+                </button>
+                <button class="btn btn-help" id="howToBtn" type="button">HOW TO PLAY</button>
             </div>
-            <!-- Subtitle will be loaded from puzzle.json -->
-            <p id="puzzle-subtitle" class="puzzle-subtitle">World Capitals Crossword (10x10)</p>
-        </div>
-
-        <div class="buttons-container">
-            <button class="btn play-btn" id="playBtn">
-                <span>Play Game</span>
-            </button>
-            <button class="btn how-to-btn" id="howToBtn">
-                <span>How to Play</span>
-            </button>
-        </div>
+        </main>
     </div>
 
-    <!-- How to Play Popup (Text-based, no image) -->
-    <div class="popup-overlay" id="howToPopup">
-        <div class="popup-content">
-            <div class="how-to-title-row">
-                <div class="how-to-title-box">H</div>
-                <div class="how-to-title-box">O</div>
-                <div class="how-to-title-box">W</div>
-                <span class="how-to-title-text"> TO PLAY</span>
-            </div>
-            <div class="how-to-step">
-                <div class="how-to-step-num">1</div>
-                <span class="how-to-step-text">Type the capital city names in the crossword puzzle grid. For example, fill in the grid for "PARIS" as shown below:</span>
-            </div>
-            <div class="how-to-grid-demo">
-                <div class="how-to-grid-row">
-                    <div class="how-to-grid-cell"></div>
-                    <div class="how-to-grid-cell"></div>
-                    <div class="how-to-grid-cell">P</div>
-                    <div class="how-to-grid-cell"></div>
-                    <div class="how-to-grid-cell"></div>
+    <div class="modal" id="howToPopup" aria-hidden="true">
+        <section class="guide-panel" id="guidePanel" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+            <header class="guide-header">
+                <button id="guideBackBtn" class="guide-back" type="button" aria-label="Back">&#x2039;</button>
+                <div class="guide-title-wrap">
+                    <h2 class="guide-title" id="guideTitle">SETTINGS</h2>
+                    <div class="guide-underline" id="guideUnderline"></div>
                 </div>
-                <div class="how-to-grid-row">
-                    <div class="how-to-grid-cell"></div>
-                    <div class="how-to-grid-cell"></div>
-                    <div class="how-to-grid-cell">A</div>
-                    <div class="how-to-grid-cell"></div>
-                    <div class="how-to-grid-cell"></div>
-                </div>
-                <div class="how-to-grid-row">
-                    <div class="how-to-grid-cell">P</div>
-                    <div class="how-to-grid-cell">A</div>
-                    <div class="how-to-grid-cell">R</div>
-                    <div class="how-to-grid-cell">I</div>
-                    <div class="how-to-grid-cell">S</div>
-                </div>
-                <div class="how-to-grid-row">
-                    <div class="how-to-grid-cell"></div>
-                    <div class="how-to-grid-cell"></div>
-                    <div class="how-to-grid-cell">I</div>
-                    <div class="how-to-grid-cell"></div>
-                    <div class="how-to-grid-cell"></div>
-                </div>
-                <div class="how-to-grid-row">
-                    <div class="how-to-grid-cell"></div>
-                    <div class="how-to-grid-cell"></div>
-                    <div class="how-to-grid-cell">S</div>
-                    <div class="how-to-grid-cell"></div>
-                    <div class="how-to-grid-cell"></div>
-                </div>
+            </header>
+
+            <div class="guide-body">
+                <section class="guide-screen active" id="settingsScreen" aria-label="Settings">
+                    <div class="settings-list">
+                        <div class="setting-row">
+                            <div class="setting-label"><span class="setting-icon">&#128266;</span><span>SOUND</span></div>
+                            <button class="toggle on" id="soundToggle" type="button" aria-label="Toggle sound"></button>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-label"><span class="setting-icon">&#127925;</span><span>MUSIC</span></div>
+                            <button class="toggle on" id="musicToggle" type="button" aria-label="Toggle music"></button>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-label"><span class="setting-icon">&#128241;</span><span>VIBRATION</span></div>
+                            <button class="toggle on" id="vibrationToggle" type="button" aria-label="Toggle vibration"></button>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-label"><span class="setting-icon">&#127760;</span><span>LANGUAGE</span></div>
+                            <div class="setting-value">ENGLISH &#8250;</div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-label"><span class="setting-icon">&#8635;</span><span>RESTART PUZZLE</span></div>
+                            <div class="setting-value">&#8250;</div>
+                        </div>
+                        <div class="settings-mascot">SETTINGS GRAPHIC PLACEHOLDER<br>Add settings-graphic.png (optional)</div>
+                    </div>
+                </section>
+
+                <section class="guide-screen" id="howToScreen" aria-label="How to play">
+                    <article class="tutorial-card">
+                        <div class="tutorial-tag" id="tutorialTag">
+                            <span class="tutorial-num" id="tutorialNum">1</span>
+                            <span id="tutorialTagText">READ THE CLUE</span>
+                        </div>
+                        <div class="tutorial-art" id="tutorialArt">
+                            <img id="tutorialArtImage" alt="How to play step graphic">
+                            <div class="tutorial-art-placeholder" id="tutorialArtPlaceholder">HOW TO PLAY ART PLACEHOLDER<br>Add howto-step1.png, howto-step2.png, howto-step3.png</div>
+                        </div>
+                        <p class="tutorial-text" id="tutorialText">Read the clue carefully before picking letters.</p>
+                    </article>
+                </section>
             </div>
-            <div class="how-to-step">
-                <div class="how-to-step-num">2</div>
-                <span class="how-to-step-text">Click <b>'CHECK'</b> to verify your answer. If all answers are correct, you win!</span>
-            </div>
-            <div style="display:flex;justify-content:center;align-items:center;margin-bottom:12px;">
-                <button class="how-to-check-btn">CHECK</button>
-            </div>
-            <button class="back-btn" id="backBtn">BACK</button>
-        </div>
+
+            <footer class="guide-footer">
+                <div class="pager" id="tutorialDots" aria-hidden="true">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+                <button class="guide-next" id="guideNextBtn" type="button">NEXT</button>
+            </footer>
+        </section>
     </div>
-
-    <!-- Music Control Button -->
-    <button class="music-control" id="musicControl" title="Toggle Music">
-        🔊
-    </button>
-
-    <!-- Background Music -->
-    <audio id="bgMusic" loop>
-        <source src="music.mp3" type="audio/mpeg">
-    </audio>
 
     <script>
         const playBtn = document.getElementById('playBtn');
         const howToBtn = document.getElementById('howToBtn');
         const howToPopup = document.getElementById('howToPopup');
-        const backBtn = document.getElementById('backBtn');
-        // Removed: const howToPlayImg = document.getElementById('howToPlayImg');
-        const bgAnimation = document.getElementById('bgAnimation');
-        const bgMusic = document.getElementById('bgMusic');
-        const musicControl = document.getElementById('musicControl');
-        const puzzleSubtitle = document.getElementById('puzzle-subtitle');
+        const topicRibbon = document.getElementById('topicRibbon');
+        const guidePanel = document.getElementById('guidePanel');
+        const guideBackBtn = document.getElementById('guideBackBtn');
+        const guideNextBtn = document.getElementById('guideNextBtn');
+        const guideTitle = document.getElementById('guideTitle');
+        const settingsScreen = document.getElementById('settingsScreen');
+        const howToScreen = document.getElementById('howToScreen');
+        const tutorialDots = Array.from(document.querySelectorAll('#tutorialDots .dot'));
+        const tutorialNum = document.getElementById('tutorialNum');
+        const tutorialTagText = document.getElementById('tutorialTagText');
+        const tutorialText = document.getElementById('tutorialText');
+        const tutorialArtImage = document.getElementById('tutorialArtImage');
+        const tutorialArtPlaceholder = document.getElementById('tutorialArtPlaceholder');
+        const soundToggle = document.getElementById('soundToggle');
+        const musicToggle = document.getElementById('musicToggle');
+        const vibrationToggle = document.getElementById('vibrationToggle');
 
-        // NEW: Load puzzle title for subtitle
-        async function loadSubtitle() {
-            try {
-                const response = await fetch('puzzle.json');
-                if (!response.ok) throw new Error('Puzzle data not found');
-                const puzzleData = await response.json();
-                puzzleSubtitle.textContent = puzzleData.metadata.title;
-            } catch (error) {
-                console.error("Could not load puzzle subtitle:", error);
-                puzzleSubtitle.textContent = "A Game of Words"; // Fallback text
+        const guideState = {
+            screen: 'settings',
+            step: 0
+        };
+
+        const tutorialSteps = [
+            {
+                number: 1,
+                tag: 'READ THE CLUE',
+                text: 'Read the clue carefully.',
+                art: 'howto-step1.png'
+            },
+            {
+                number: 2,
+                tag: 'TAP THE GRID',
+                text: 'Tap the starting letter in the grid.',
+                art: 'howto-step2.png'
+            },
+            {
+                number: 3,
+                tag: 'CHOOSE LETTERS',
+                text: 'Use the letters below to fill the word.',
+                art: 'howto-step3.png'
             }
-        }
-        loadSubtitle(); // Load the subtitle when the page loads
+        ];
 
-        // Set music volume
-        bgMusic.volume = 0.5;
-        let isMusicPlaying = false;
+        function renderTutorialArt(imagePath) {
+            tutorialArtImage.classList.remove('loaded');
+            tutorialArtPlaceholder.style.display = 'block';
+            tutorialArtPlaceholder.innerHTML = 'HOW TO PLAY ART PLACEHOLDER<br>Add ' + imagePath;
 
-        // Music control logic
-        bgMusic.play().then(() => {
-            isMusicPlaying = true;
-            musicControl.textContent = '🔊';
-            musicControl.classList.remove('muted');
-        }).catch(e => {
-            console.log('Autoplay blocked, waiting for user interaction');
-            musicControl.classList.add('muted');
-            musicControl.textContent = '🔇';
-            document.addEventListener('click', function autoplayMusic() {
-                if (!isMusicPlaying) {
-                    bgMusic.play().then(() => {
-                        isMusicPlaying = true;
-                        musicControl.textContent = '🔊';
-                        musicControl.classList.remove('muted');
-                    }).catch(e => console.log('Music play failed:', e));
-                }
-                document.removeEventListener('click', autoplayMusic);
-            }, { once: true });
-        });
+            tutorialArtImage.onload = function () {
+                tutorialArtImage.classList.add('loaded');
+                tutorialArtPlaceholder.style.display = 'none';
+            };
 
-        musicControl.addEventListener('click', function() {
-            if (isMusicPlaying) {
-                bgMusic.pause();
-                musicControl.textContent = '🔇';
-                musicControl.classList.add('muted');
-                isMusicPlaying = false;
-            } else {
-                bgMusic.play().catch(e => console.log('Music play failed:', e));
-                musicControl.textContent = '🔊';
-                musicControl.classList.remove('muted');
-                isMusicPlaying = true;
-            }
-        });
+            tutorialArtImage.onerror = function () {
+                tutorialArtImage.classList.remove('loaded');
+                tutorialArtPlaceholder.style.display = 'block';
+            };
 
-        // Background word animation logic
-        const words = ['PLAY', 'LEARN', 'GROW', 'THINK', 'SOLVE', 'BRAIN', 'SMART', 'STUDY', 'FOCUS', 'TRAIN', 'SKILL', 'WISDOM', 'QUEST', 'DREAM', 'EVOLVE', 'CREATE', 'DISCOVER', 'EXPLORE', 'ACHIEVE', 'MASTER', 'PRACTICE', 'IMPROVE', 'DEVELOP', 'EXCEL', 'KNOWLEDGE', 'CHALLENGE', 'PROGRESS', 'SUCCESS', 'VICTORY', 'THRIVE', 'INSPIRE', 'IMAGINE', 'BUILD', 'UNLOCK', 'ADVANCE'];
-        const activeWords = [];
-        const maxWords = window.innerWidth < 600 ? 8 : 15;
-
-        function isInExclusionZone(x, y, width, height) {
-            const centerX = window.innerWidth / 2;
-            const centerY = window.innerHeight / 2;
-            const exclusionWidth = window.innerWidth < 600 ? 350 : 550;
-            const exclusionHeight = window.innerHeight < 600 ? 400 : 500;
-            const exclusionLeft = centerX - exclusionWidth / 2;
-            const exclusionRight = centerX + exclusionWidth / 2;
-            const exclusionTop = centerY - exclusionHeight / 2;
-            const exclusionBottom = centerY + exclusionHeight / 2;
-            return !(x + width < exclusionLeft || x > exclusionRight || y + height < exclusionTop || y > exclusionBottom);
+            tutorialArtImage.src = imagePath;
         }
 
-        function overlapsWithExisting(x, y, width, height) {
-            const padding = 20;
-            for (let word of activeWords) {
-                const rect = word.getBoundingClientRect();
-                const wordX = parseFloat(word.style.left);
-                const wordY = parseFloat(word.style.top);
-                const wordWidth = rect.width;
-                const wordHeight = rect.height;
-                if (!(x + width + padding < wordX || x > wordX + wordWidth + padding || y + height + padding < wordY || y > wordY + wordHeight + padding)) {
-                    return true;
-                }
-            }
-            return false;
+        function setToggleState(button, isOn) {
+            button.classList.toggle('on', isOn);
+            button.setAttribute('aria-pressed', isOn ? 'true' : 'false');
         }
 
-        function getRandomPosition(wordLength, direction) {
-            const margin = 50;
-            const boxSize = 37;
-            const width = direction === 'horizontal' ? wordLength * boxSize : boxSize;
-            const height = direction === 'vertical' ? wordLength * boxSize : boxSize;
-            let attempts = 0;
-            while (attempts < 50) {
-                const x = Math.random() * (window.innerWidth - width - margin * 2) + margin;
-                const y = Math.random() * (window.innerHeight - height - margin * 2) + margin;
-                if (!isInExclusionZone(x, y, width, height) && !overlapsWithExisting(x, y, width, height)) {
-                    return { x, y };
-                }
-                attempts++;
+        function updateGuideUi() {
+            const isSettings = guideState.screen === 'settings';
+            settingsScreen.classList.toggle('active', isSettings);
+            howToScreen.classList.toggle('active', !isSettings);
+            guideTitle.textContent = isSettings ? 'SETTINGS' : 'HOW TO PLAY';
+            guideNextBtn.textContent = isSettings ? 'NEXT' : (guideState.step === tutorialSteps.length - 1 ? 'DONE' : 'NEXT');
+            document.getElementById('tutorialDots').style.visibility = isSettings ? 'hidden' : 'visible';
+
+            if (isSettings) {
+                guidePanel.classList.remove('step-2', 'step-3');
+                return;
             }
+
+            const stepData = tutorialSteps[guideState.step];
+            tutorialNum.textContent = String(stepData.number);
+            tutorialTagText.textContent = stepData.tag;
+            tutorialText.textContent = stepData.text;
+            renderTutorialArt(stepData.art);
+
+            tutorialDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === guideState.step);
+            });
+
+            guidePanel.classList.toggle('step-2', guideState.step === 1);
+            guidePanel.classList.toggle('step-3', guideState.step === 2);
+        }
+
+        function openGuide() {
+            guideState.screen = 'howto';
+            guideState.step = 0;
+            howToPopup.classList.add('active');
+            howToPopup.setAttribute('aria-hidden', 'false');
+            updateGuideUi();
+        }
+
+        function closeGuide() {
+            howToPopup.classList.remove('active');
+            howToPopup.setAttribute('aria-hidden', 'true');
+        }
+
+        function parsePuzzleJson(text) {
+            return JSON.parse(text.replace(/^\uFEFF/, '').trim());
+        }
+
+        async function loadHomePuzzleData() {
+            const candidates = ['puzzle.json', 'level1.json'];
+            const cacheBust = 'ts=' + Date.now();
+
+            for (const file of candidates) {
+                try {
+                    const response = await fetch(file + '?' + cacheBust, { cache: 'no-store' });
+                    if (!response.ok) continue;
+                    const parsed = parsePuzzleJson(await response.text());
+                    if (parsed && parsed.metadata && parsed.clues) return parsed;
+                } catch (_error) {
+                    // Keep trying fallback files.
+                }
+            }
+
             return null;
         }
 
-        function createWord() {
-            if (activeWords.length >= maxWords) return;
-            const word = words[Math.floor(Math.random() * words.length)];
-            const direction = Math.random() > 0.5 ? 'horizontal' : 'vertical';
-            const position = getRandomPosition(word.length, direction);
-            if (!position) return;
+        function toRibbonText(value) {
+            if (!value) return 'TOPIC';
+            return String(value).replace(/[_-]+/g, ' ').trim().toUpperCase();
+        }
 
-            const wordContainer = document.createElement('div');
-            wordContainer.className = `word-container ${direction}`;
-            wordContainer.style.left = `${position.x}px`;
-            wordContainer.style.top = `${position.y}px`;
+        function activateImage(imageId, placeholderId) {
+            const image = document.getElementById(imageId);
+            const placeholder = document.getElementById(placeholderId);
+            if (!image || !placeholder) return;
 
-            word.split('').forEach((letter, index) => {
-                const box = document.createElement('div');
-                box.className = 'letter-box';
-                box.textContent = letter;
-                box.style.animationDelay = `${index * 0.125}s`;
-                wordContainer.appendChild(box);
+            image.addEventListener('load', function () {
+                image.classList.add('loaded');
+                placeholder.classList.add('hidden');
             });
 
-            bgAnimation.appendChild(wordContainer);
-            activeWords.push(wordContainer);
-
-            setTimeout(() => removeWord(wordContainer), Math.random() * 5000 + 3750);
+            image.addEventListener('error', function () {
+                image.classList.remove('loaded');
+                placeholder.classList.remove('hidden');
+            });
         }
 
-        function removeWord(wordContainer) {
-            wordContainer.classList.add('fade-out');
-            setTimeout(() => {
-                wordContainer.remove();
-                const index = activeWords.indexOf(wordContainer);
-                if (index > -1) activeWords.splice(index, 1);
-            }, 625);
-        }
+        (async function initHomeData() {
+            activateImage('titleImage', 'titlePlaceholderText');
+            activateImage('graphicsImage', 'graphicsPlaceholderText');
+            const data = await loadHomePuzzleData();
+            if (data && data.metadata) {
+                topicRibbon.textContent = toRibbonText(data.metadata.title || 'TOPIC');
+            }
+        })();
 
-        function startWordAnimation() {
-            createWord();
-            setInterval(() => { if (activeWords.length < maxWords) createWord(); }, 1000);
-        }
-        startWordAnimation();
+        playBtn.addEventListener('click', function () {
+            window.location.href = 'game.html';
+        });
 
-        // Event Listeners
-        // Removed: howToPlayImg.addEventListener('error', function() { this.style.display = 'none'; });
-        playBtn.addEventListener('click', async () => {
-            try {
-                const resp = await fetch('game.html');
-                if (!resp.ok) throw new Error('Network response not ok');
-                const html = await resp.text();
-                document.open();
-                document.write(html);
-                document.close();
-            } catch (e) {
-                window.location.href = 'game.html';
+        howToBtn.addEventListener('click', openGuide);
+
+        guideBackBtn.addEventListener('click', function () {
+            if (guideState.screen === 'settings') {
+                closeGuide();
+                return;
+            }
+            if (guideState.step > 0) {
+                guideState.step -= 1;
+                updateGuideUi();
+                return;
+            }
+            guideState.screen = 'settings';
+            updateGuideUi();
+        });
+
+        guideNextBtn.addEventListener('click', function () {
+            if (guideState.screen === 'settings') {
+                guideState.screen = 'howto';
+                guideState.step = 0;
+                updateGuideUi();
+                return;
+            }
+            if (guideState.step < tutorialSteps.length - 1) {
+                guideState.step += 1;
+                updateGuideUi();
+                return;
+            }
+            closeGuide();
+        });
+
+        [soundToggle, musicToggle, vibrationToggle].forEach((toggleButton) => {
+            setToggleState(toggleButton, true);
+            toggleButton.addEventListener('click', function () {
+                const next = !toggleButton.classList.contains('on');
+                setToggleState(toggleButton, next);
+            });
+        });
+
+        howToPopup.addEventListener('click', function (event) {
+            if (event.target === howToPopup) {
+                closeGuide();
             }
         });
-        howToBtn.addEventListener('click', () => {
-            howToPopup.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        });
 
-        function closePopup() {
-            howToPopup.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        }
-        if (backBtn) backBtn.addEventListener('click', closePopup);
-        if (howToPopup) howToPopup.addEventListener('click', (e) => { if (e.target === howToPopup) closePopup(); });
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && howToPopup && howToPopup.classList.contains('active')) closePopup(); });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeGuide();
+            }
+        });
     </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
